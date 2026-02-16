@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 100% 97%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 207 73% 77%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --section-alt: 204 100% 97%;
+    --heading: 222 47% 11%;
+    --body: 215 19% 35%;
+    --soft-accent: 207 73% 77%;
+    --glow: 217 91% 60%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: hsl(var(--heading));
+  }
+
+  p {
+    color: hsl(var(--body));
+  }
+}
+
+@layer components {
+  .glass-navbar {
+    @apply backdrop-blur-xl border-b;
+    background: hsla(0, 0%, 100%, 0.8);
+    border-color: hsl(var(--border));
+  }
+
+  .glass-navbar-scrolled {
+    @apply shadow-lg;
+    background: hsla(0, 0%, 100%, 0.95);
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .section-alt {
+    background: hsl(var(--section-alt));
+  }
+
+  .container-main {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-premium {
+    @apply bg-card rounded-2xl border shadow-lg hover:shadow-xl transition-all duration-300;
+  }
+
+  .card-premium:hover {
+    transform: translateY(-4px);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+
+  .gradient-button {
+    @apply text-primary-foreground font-semibold rounded-xl px-8 py-4 transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(217, 91%, 50%));
+    box-shadow: 0 4px 15px hsla(217, 91%, 60%, 0.4);
+  }
+
+  .gradient-button:hover {
+    box-shadow: 0 6px 25px hsla(217, 91%, 60%, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .gradient-button-outline {
+    @apply font-semibold rounded-xl px-8 py-4 transition-all duration-300 border-2;
+    color: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+    background: transparent;
+  }
+
+  .gradient-button-outline:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(hsla(217, 91%, 60%, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(217, 91%, 60%, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .grain {
+    @apply absolute inset-0 pointer-events-none opacity-[0.03] z-[3];
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  }
+
+  .text-shadow-premium {
+    text-shadow: 0 0 30px hsla(217, 91%, 60%, 0.3), 0 0 60px hsla(217, 91%, 60%, 0.1);
+  }
+
+  .glow-border {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glow-border::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+    animation: border-glow 3s linear infinite;
+    opacity: 0.5;
+  }
+
+  /* Marquee Animations */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes marquee2 {
+    0% {
+      transform: translateX(100%);
+    }
+
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+
+  .animate-marquee2 {
+    animation: marquee2 25s linear infinite;
+  }
+}
+
+.interactive-bg {
+  background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), hsla(217, 91%, 60%, 0.1), transparent 40%);
+}
+
+/* High-Tech Service Card */
+.service-card {
+  @apply relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/50 backdrop-blur-2xl transition-all duration-500;
+}
+
+.service-card:hover {
+  @apply -translate-y-2 border-primary/30 bg-slate-900/80;
+  box-shadow: 0 20px 40px -20px rgba(59, 130, 246, 0.3);
+}
+
+.service-card-glow {
+  @apply absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none;
+  background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), hsla(217, 91%, 60%, 0.1), transparent 40%);
+}
+
+.service-card:hover .service-card-glow {
+  @apply opacity-100;
+}
+
+.service-card-icon-container {
+  @apply relative w-16 h-16 rounded-2xl bg-slate-800/50 flex items-center justify-center mb-8 border border-white/5 overflow-hidden transition-transform duration-500;
+}
+
+.service-card:hover .service-card-icon-container {
+  @apply scale-110 border-primary/20 bg-primary/10;
+}
+
+.service-card-icon-glow {
+  @apply absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-lg;
+  background: radial-gradient(circle, hsla(217, 91%, 60%, 0.4), transparent 70%);
+}
+
+.floating-shape {
+  @apply absolute rounded-full blur-3xl opacity-20;
+  background: hsl(var(--primary));
+}
+
+.hero-glow {
+  @apply absolute rounded-full blur-3xl;
+  background: radial-gradient(circle, hsla(217, 91%, 60%, 0.15), transparent 70%);
+}
